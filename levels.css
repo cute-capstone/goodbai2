@@ -1,0 +1,418 @@
+/* 一關接一關：章節一次只出現一關；下方固定關卡列 */
+.scene.lvmode .lv-frame>.chap[hidden],.scene.lvmode .ug-frame>.chap[hidden]{display:none!important}
+.scene.lvmode .lv-frame>.chap.ug-on{animation:lvIn .45s ease both}
+@keyframes lvIn{from{opacity:0;translate:0 14px}}
+.scene.lvmode .ug-pager,.scene.lvmode>.wrap>nav.next,.scene.lvmode .lvbar{display:none!important}
+.scene.lvmode .chap.locked .seal{display:none!important}
+.scene.lvmode .chap.locked>.chap-stage>.chap-body{filter:none!important;opacity:1!important;pointer-events:auto!important}
+body.has-lvdock main{padding-bottom:120px}
+
+.lvdock{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:18px;
+  width:min(760px,calc(100vw - 28px));padding:10px 10px 10px 20px;border-radius:999px;background:rgba(255,255,255,.94);
+  box-shadow:0 18px 40px -18px rgba(40,40,60,.45),inset 0 0 0 1px rgba(113,112,113,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lvdock[hidden]{display:none}
+.lvd-dots{display:flex;gap:6px;flex:none}
+.lvd-dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid #b4b3b6}
+.lvd-dots i.ok{background:#717071;border-color:#717071}
+.lvd-dots i.cur{border-color:#262628;box-shadow:0 0 0 3px rgba(38,38,40,.12)}
+.lvd-tx{flex:1;min-width:0;display:grid;gap:2px}
+.lvd-tx small{font-size:11px;letter-spacing:.14em;color:#8a898b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvd-tx b{font-weight:500;font-size:15px;letter-spacing:.06em;color:#3e3d40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvd-tx b span{font-size:12px;color:#8a898b}
+.lvd-tx b em{font-style:normal;color:#2f9b6a}
+.lvd-go{flex:none;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-size:15px;letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .2s}
+.lvd-go.ready{background:#3e3d40;color:#fff;animation:lvGo 2.2s ease-in-out infinite}
+.lvd-go.ready:hover{background:#1f1e22}
+.lvd-go.skip{background:#efeef1;color:#717071;font-size:13px;padding:12px 18px}
+.lvd-go.skip:hover{background:#e2e1e5;color:#3e3d40}
+.lvd-go span{display:inline-block;transition:translate .2s}.lvd-go:hover span{translate:3px 0}
+@keyframes lvGo{0%,100%{box-shadow:0 0 0 0 rgba(62,61,64,.35)}50%{box-shadow:0 0 0 9px rgba(62,61,64,0)}}
+.lvdock.pop{animation:lvPop .6s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes lvPop{40%{scale:1.04}}
+@media (prefers-reduced-motion:reduce){ .lvd-go.ready,.lvdock.pop,.scene.lvmode .lv-frame>.chap.ug-on{animation:none} }
+@media (max-width:640px){
+  .lvdock{bottom:10px;gap:10px;padding:8px 8px 8px 14px;border-radius:22px}
+  .lvd-dots{display:none}
+  .lvd-tx b{font-size:13px}.lvd-tx small{font-size:10px}
+  .lvd-go{padding:12px 14px;font-size:13px}.lvd-go.skip{font-size:12px;padding:10px 12px}
+}
+body.has-lvdock .fx-toast{bottom:96px}
+/* UT-01 這一關只留模型：下方往地底捲動掃描的段落收起來（不用再往下捲） */
+.scene.lvmode #u0 .ug-probe{display:none!important}
+/* 地下留痕：拿掉島的封面，一進來就是流壤全螢幕 */
+#underground.lvmode .realm-hero{display:none!important}
+body.ut-full{overflow:hidden}
+body.ut-full #underground{transform:none!important;filter:none!important}
+body.ut-full #underground .earth-view{position:fixed!important;inset:0!important;z-index:49;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+body.ut-full .fe-step{top:calc(var(--hud,64px) + 14px)}
+body.ut-full .fe-act{bottom:112px}
+body.ut-full .fe-log{bottom:112px}
+body.ut-full .fe-next{bottom:112px}
+body.ut-full .ug-gauge,body.ut-full .dig-hud{display:none!important}
+@media(max-width:760px){ body.ut-full .fe-log{top:calc(var(--hud,64px) + 90px);bottom:auto} body.ut-full .fe-act,body.ut-full .fe-next{bottom:96px} }
+body.ut-full #underground [data-chapnav]{visibility:hidden}
+body.ut-full #underground .chap,body.ut-full #underground .ug-frame,body.ut-full #underground .chap *{animation:none!important;translate:none!important;transform:none!important;filter:none!important}
+body.ut-full #underground .earth-view *{transform:revert!important;animation:revert!important;translate:revert!important}
+/* 歷史追溯：整關放進一個畫面，不用往下捲；點墓型的細節浮在畫面中間 */
+.scene.lvmode #u1 .tb-read3{margin-bottom:22px}
+.scene.lvmode #u1 .tb-read3>div{padding:8px 0}
+.scene.lvmode #u1 .tb-type .im{aspect-ratio:16/10}
+.scene.lvmode #u1 .ask{display:none}
+body.tb-det-open #underground{transform:none!important;filter:none!important}
+body.tb-det-open #underground .chap,body.tb-det-open #underground .ug-frame{animation:none!important;translate:none!important;transform:none!important;filter:none!important}
+.tb-x{display:none}
+.scene.lvmode .tb-detail{position:fixed;left:50%;top:calc(50vh - 20px);translate:-50% -50%;z-index:58;margin:0;width:min(1000px,calc(100vw - 32px));max-height:calc(100vh - 190px);overflow:auto;
+  padding:30px 34px;border-radius:22px;background:#fff;box-shadow:0 0 0 100vmax rgba(246,246,248,.72),0 30px 70px -30px rgba(40,40,60,.5);align-items:center}
+.scene.lvmode .tb-detail .tb-x{display:block;position:absolute;right:14px;top:10px;z-index:2;border:0;background:none;font-size:24px;line-height:1;color:#9b9a9c;cursor:pointer;padding:6px}
+.scene.lvmode .tb-detail .tb-x:hover{color:#3e3d40}
+.scene.lvmode .tb-detail .tb-fig .tb-pane{aspect-ratio:auto;height:min(46vh,440px)}
+@media (max-width:820px){ .scene.lvmode .tb-detail{padding:22px 18px;top:calc(50vh - 30px)} .scene.lvmode .tb-detail .tb-fig .tb-pane{height:min(34vh,300px)} }
+/* 歷史追溯在矮螢幕（筆電 720–820 高）也要一畫面放得下 */
+@media (max-height:860px) and (min-width:761px){
+  .scene.lvmode #u1 .chap-h p{display:none}
+  .scene.lvmode #u1 .chap-h{margin-bottom:10px}
+  .scene.lvmode #u1 .tb-read3{margin-bottom:14px}
+  .scene.lvmode #u1 .tb-read3>div{padding:5px 0}
+  .scene.lvmode #u1 .tb-type .im{aspect-ratio:auto;height:clamp(70px,calc(100vh - 560px),190px)}
+  .scene.lvmode #u1 .tb-type .t{margin-top:4px}
+}
+.scene.lvmode .tb-detail.tb-in{animation:lvDet .35s ease both}
+@keyframes lvDet{from{opacity:0;scale:.97}}
+@media (max-width:760px){
+  .scene.lvmode #u1 .tb-types{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0}
+  .scene.lvmode #u1 .tb-type{flex:0 0 42%;scroll-snap-align:start}
+  .scene.lvmode #u1 .tb-read3>div{padding:5px 0}
+  .scene.lvmode #u1 .tb-read3{margin-bottom:14px}
+  .scene.lvmode .tb-detail{grid-template-columns:1fr;gap:14px;top:calc(50vh - 34px);max-height:calc(100vh - 170px)}
+}
+body.tb-det-open .ug-gauge{visibility:hidden}
+@media (max-width:760px){ .scene.lvmode .ug-gauge{display:none} }
+/* 未來辨識（蓋墓）：模型全景撐滿，下面一排選項＋下一步（不用捲） */
+.scene.lvmode #u3 .ask,.scene.lvmode #u3 .tb-done{display:none!important}
+.scene.lvmode #u3 .tb-deco{--strip:clamp(118px,15vh,150px);display:flex!important;flex-direction:column;position:relative;gap:0;margin:0;height:max(440px,calc(100vh - 250px))}
+.scene.lvmode #u3 .tb-stage{position:relative;top:0;flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+.scene.lvmode #u3 .tb-stage .tb-3d{aspect-ratio:auto;flex:1;min-height:0;width:100%}
+.scene.lvmode #u3 .tb-stage>p,.scene.lvmode #u3 .tb-stage .tb-cap{position:absolute;left:14px;bottom:8px;margin:0;max-width:60%;font-size:12px;pointer-events:none}
+.scene.lvmode #u3 .tb-side{flex:none;height:var(--strip);display:flex;align-items:stretch;gap:18px;border-top:1px solid #3f3e40;padding:10px 0 0;overflow:hidden}
+.scene.lvmode #u3 .tb-side>.tb-blk{margin:0;display:flex;flex-direction:column;min-width:0;min-height:0}
+.scene.lvmode #u3 .tb-side .tb-h{margin:0 0 6px;font-size:13px;white-space:nowrap}
+.scene.lvmode #u3 .tb-side .tb-h em,.scene.lvmode #u3 .tb-side .tb-legend,.scene.lvmode #u3 .tb-side .tb-note,.scene.lvmode #u3 .tb-side .tb-scroll{display:none!important}
+.scene.lvmode #u3 .tb-build[data-page="1"] .tb-p2,.scene.lvmode #u3 .tb-build[data-page="1"] .tb-p3,
+.scene.lvmode #u3 .tb-build[data-page="2"] .tb-p1,.scene.lvmode #u3 .tb-build[data-page="2"] .tb-p3,
+.scene.lvmode #u3 .tb-build[data-page="3"] .tb-p1,.scene.lvmode #u3 .tb-build[data-page="3"] .tb-p2{display:none!important}
+/* 一排：墓型 5 個 | 紋樣 12 個 */
+.scene.lvmode #u3 .tb-side .tb-mini{display:flex;gap:2px;flex:1;min-height:0;margin:0}
+.scene.lvmode #u3 .tb-side .tb-mini>*{flex:1 1 0;min-width:0;padding:2px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.scene.lvmode #u3 .tb-side .tb-mini img{width:100%;height:auto;max-height:calc(var(--strip) - 62px);aspect-ratio:4/3;object-fit:contain}
+.scene.lvmode #u3 .tb-side .tb-mini span{font-size:10.5px;letter-spacing:0;white-space:nowrap}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-mini){flex:0 0 clamp(250px,26%,360px)}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-pats){flex:1}
+.scene.lvmode #u3 .tb-side .tb-pats{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;flex:1;min-height:0;overflow:visible}
+.scene.lvmode #u3 .tb-side .tb-pat{position:relative;flex:none;padding:4px 2px!important;min-height:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.scene.lvmode #u3 .tb-side .tb-pat .ic{width:auto;height:calc(var(--strip) - 72px);max-width:100%;aspect-ratio:1;display:grid;place-items:center;margin:0!important}
+.scene.lvmode #u3 .tb-side .tb-pat .ic img{width:100%;height:100%;object-fit:contain}
+.scene.lvmode #u3 .tb-side .tb-pat b{font-size:11px;letter-spacing:0;white-space:nowrap}
+.scene.lvmode #u3 .tb-side .tb-pat>span:not(.ic):not(.no),.scene.lvmode #u3 .tb-side .tb-pat small,.scene.lvmode #u3 .tb-side .tb-pat em{display:none}
+.scene.lvmode #u3 .tb-side .tb-pat .no{position:absolute;left:3px;top:1px;font-size:9px}
+/* 第 2、3 頁也在同一排 */
+.scene.lvmode #u3 .tb-side .tb-p2,.scene.lvmode #u3 .tb-side .tb-p3{flex:1}
+.scene.lvmode #u3 .tb-side .tb-visit>*:not(.tb-h):not(.tv-cam){display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.scene.lvmode #u3 .tb-side .tv-list{max-height:calc(var(--strip) - 80px);overflow:auto}
+@media(min-width:901px){
+  .scene.lvmode #u3 .tb-side .tb-visit .tv-list li{grid-template-columns:32px auto 1fr auto;gap:8px;padding:4px 0}
+  .scene.lvmode #u3 .tb-side .tb-visit .tv-list canvas{width:32px;height:32px}
+  .scene.lvmode #u3 .tb-side .tb-visit .tv-row{flex:none}
+}
+.scene.lvmode #u3 .tb-side .tv-cam{position:absolute;left:0;right:0;top:0;bottom:var(--strip);z-index:6;margin:0;background:#fff;display:grid;place-items:center}
+.scene.lvmode #u3 .tb-side .tv-cam[hidden]{display:none}
+.scene.lvmode #u3 .tb-side .tb-futs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;flex:1;min-height:0}
+.scene.lvmode #u3 .tb-side .tb-futs .tb-opt{height:100%;padding:8px 12px!important;text-align:left}
+.scene.lvmode #u3 .tb-side .tb-futs .tb-opt span:not(.tb-k){font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 下一步在這一排最右邊 */
+.scene.lvmode #u3 .tb-side .tb-pager{flex:0 0 auto;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:4px;margin:0;padding:0 0 4px;position:static;background:none;max-width:240px}
+.scene.lvmode #u3 .tb-side .tb-pager .tb-pg-n{flex:none}
+.scene.lvmode #u3 .tb-side .tb-pg-next{white-space:normal;text-align:center;max-width:240px}
+@media (max-width:900px){
+  .scene.lvmode #u3 .tb-deco{height:auto}
+  .scene.lvmode #u3 .tb-stage{flex:none;height:min(52vh,420px)}
+  .scene.lvmode #u3 .tb-side{height:auto;flex-wrap:wrap;overflow:visible}
+  .scene.lvmode #u3 .tb-side .tb-p1:has(.tb-mini){flex:1 1 100%}
+  .scene.lvmode #u3 .tb-side .tb-pats{grid-template-columns:repeat(6,1fr)}
+  .scene.lvmode #u3 .tb-side .tb-pat .ic{height:40px}
+  .scene.lvmode #u3 .tb-side .tb-mini img{max-height:60px}
+  .scene.lvmode #u3 .tb-side .tb-futs{grid-template-columns:1fr}
+  .scene.lvmode #u3 .tb-side .tb-pager{flex:1 1 100%;flex-direction:row;max-width:none}
+  .scene.lvmode #u3 .tb-side .tv-cam{position:static;bottom:auto}
+}
+/* 修：選項排更大、下一步浮在模型右下、工具列浮在模型左上 */
+.scene.lvmode #u3 .tb-deco{--strip:clamp(128px,18vh,168px)}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-mini){flex:0 0 clamp(260px,30%,400px)}
+.scene.lvmode #u3 .tb-side .tb-pat .ic{height:calc(var(--strip) - 64px)}
+.scene.lvmode #u3 .tb-side .tb-pager{position:absolute;right:0;bottom:calc(var(--strip) + 12px);z-index:5;flex-direction:row;align-items:center;gap:12px;max-width:none;padding:6px 6px 6px 16px;background:rgba(255,255,255,.92);border-radius:999px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.scene.lvmode #u3 .tb-side .tb-pg-next{white-space:nowrap;max-width:none}
+.tb-pager .tb-pg-n{font-size:11px;letter-spacing:.16em;color:#8a898b}
+.tb-pager button{border:0;border-radius:999px;font:inherit;cursor:pointer;white-space:nowrap}
+.tb-pg-prev{background:none;padding:10px 6px;font-size:13px;color:#717071}
+.tb-pg-next{background:#3e3d40;color:#fff;padding:13px 20px;font-size:14px;letter-spacing:.08em;animation:lvGo 2.2s ease-in-out infinite}
+.tb-pg-next:disabled{background:#e8e7ea;color:#8a898b;cursor:default;animation:none}
+.tb-pager [hidden]{display:none!important}
+.scene.lvmode #u3 .tb-stage .tb-tools{position:absolute;left:10px;top:10px;z-index:4;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:min(560px,70%);padding:8px 14px;background:rgba(255,255,255,.94);border:1px solid #e4e3e6;border-radius:10px;font-size:12px}
+.scene.lvmode #u3 .tb-stage .tb-tools[hidden]{display:none}
+.scene.lvmode #u3 .tb-stage .tb-tools .tt-nm{flex:1 1 100%}
+.scene.lvmode #u3 .tb-stage .tb-hint{left:14px;bottom:12px;max-width:calc(100% - 420px);color:#717071;background:rgba(255,255,255,.85)}
+.scene.lvmode #u3 .tb-side .tb-visit .tb-h em{display:inline!important;margin-left:12px;font-size:11.5px;color:#8a898b}
+.scene.lvmode #u3 .tb-side .tb-visit .tv-row button{padding:12px 18px;font-size:14px}
+.scene.lvmode #u3 .tb-side .tb-visit .tv-note{font-size:11px;color:#8a898b}
+.scene.lvmode #u3 .tb-side .tb-futs{list-style:none;padding:0}
+.scene.lvmode #u3 .tb-side .tb-futs li{min-height:0}
+.scene.lvmode #u3 .tb-side .tb-futs .tb-opt{width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.scene.lvmode #u3 .tb-side .tb-futs .tb-opt b{font-size:15px}
+@media (max-width:900px){
+  .scene.lvmode #u3 .tb-side .tb-pager{position:static;flex:1 1 100%;box-shadow:none;padding:0}
+  .scene.lvmode #u3 .tb-stage .tb-hint{max-width:90%}
+}
+/* 全景：蓋墓區撐滿整個關卡寬度 */
+
+.scene.lvmode #u3>.tb-build{grid-column:1/-1!important}
+
+.scene.lvmode #u3 .tb-side .tb-mini img{max-height:none;height:calc(var(--strip) - 64px);width:auto;max-width:100%}
+.scene.lvmode #u3 .tb-side .tb-mini span{display:block!important;font-size:11px;line-height:1.3}
+.scene.lvmode #u3 .tb-build:not([data-page="1"]) .tb-tools{display:none!important}
+.scene.lvmode #u3 .tb-build:not([data-page="1"]) .tb-hint{display:none}
+.scene.lvmode #u3 .tb-side>.tb-blk{max-width:none!important}.scene.lvmode #u3 .tb-side>.tb-p2,.scene.lvmode #u3 .tb-side>.tb-p3{flex:1 1 100%!important;width:100%!important}
+.scene.lvmode #u3 .tb-deco{align-items:stretch!important}.scene.lvmode #u3 .tb-side{width:100%}
+/* 下方選項排：墓型與紋樣統一成同一種格子，圖置中、字對齊同一條底線 */
+.scene.lvmode #u3 .tb-deco{height:max(440px,calc(100vh - 266px))}
+.scene.lvmode #u3 .tb-side{gap:28px;padding-top:12px}
+.scene.lvmode #u3 .tb-side .tb-h{margin:0 0 8px}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-mini){flex:0 0 38%!important}
+.scene.lvmode #u3 .tb-side .tb-mini,.scene.lvmode #u3 .tb-side .tb-pats{display:grid!important;gap:0!important;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4;flex:1;min-height:0}
+.scene.lvmode #u3 .tb-side .tb-mini{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scene.lvmode #u3 .tb-side .tb-pats{grid-template-columns:repeat(12,minmax(0,1fr))}
+.scene.lvmode #u3 .tb-side .tb-m,.scene.lvmode #u3 .tb-side .tb-pat{position:relative;display:grid!important;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:4px;height:100%;min-height:0!important;padding:8px 4px 9px!important;margin:0;border:0!important;border-right:1px solid #e6e6e4!important;border-bottom:1px solid #e6e6e4!important;background:#fff;text-align:center;transition:background .2s}
+.scene.lvmode #u3 .tb-side .tb-m:hover,.scene.lvmode #u3 .tb-side .tb-pat:hover{background:#fafafb}
+.scene.lvmode #u3 .tb-side .tb-m img{grid-row:1;width:100%!important;height:auto!important;max-height:100%;aspect-ratio:auto!important;object-fit:contain}
+.scene.lvmode #u3 .tb-side .tb-pat .ic{grid-row:1;width:auto!important;height:min(54px,100%)!important;aspect-ratio:1;margin:0!important}
+.scene.lvmode #u3 .tb-side .tb-m span,.scene.lvmode #u3 .tb-side .tb-pat b{grid-row:2;margin:0!important;padding:0!important;border:0!important;font-size:12px!important;font-weight:400;letter-spacing:.02em;line-height:1.2;color:#8a898b;white-space:nowrap}
+.scene.lvmode #u3 .tb-side .tb-pat b{color:#3e3d40}
+/* 選中：底部一條深色線＋淺底 */
+.scene.lvmode #u3 .tb-side .tb-m[aria-pressed="true"],.scene.lvmode #u3 .tb-side .tb-pat[aria-pressed="true"]{background:#f3f3f5;box-shadow:inset 0 -2px 0 #3e3d40}
+.scene.lvmode #u3 .tb-side .tb-m[aria-pressed="true"] span{color:#262628}
+/* 已放的數量、建議點：角落小字，不擠版面 */
+.scene.lvmode #u3 .tb-side .tb-pat .cnt{right:5px;bottom:auto;top:4px;font-size:10px}
+.scene.lvmode #u3 .tb-side .tb-pat .dot{top:6px;right:6px}
+.scene.lvmode #u3 .tb-side .tb-pat .no{display:none}
+/* B 分段切換：第 1 頁先只出墓型，選了換成紋樣 */
+.scene.lvmode #u3 .tb-build[data-page="1"][data-sub="type"] .tb-p1:has(.tb-pats),
+.scene.lvmode #u3 .tb-build[data-page="1"][data-sub="pat"] .tb-p1:has(.tb-mini){display:none!important}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-mini),.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-pats){flex:1 1 100%!important}
+.scene.lvmode #u3 .tb-deco{--strip:clamp(150px,21vh,190px)}
+/* 墓型：5 張大圖置中 */
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-mini){align-items:center}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-mini) .tb-h{align-self:stretch}
+.scene.lvmode #u3 .tb-side .tb-mini{width:min(100%,940px);grid-template-columns:repeat(5,minmax(0,1fr))}
+.scene.lvmode #u3 .tb-side .tb-m{padding:10px 10px 12px!important}
+.scene.lvmode #u3 .tb-side .tb-m span{font-size:13px!important}
+/* 紋樣：左邊目前墓型小卡（可回去換）＋ 12 格 */
+.scene.lvmode #u3 :where(.tb-build[data-page="1"]) .tb-side .tb-p1:has(.tb-pats){display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-pats) .tb-h{grid-column:2}
+.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-pats) .tb-pats{grid-column:2;grid-row:2}
+.tb-typechip{grid-column:1;grid-row:1/3;align-self:stretch;width:clamp(96px,10vw,130px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px dashed #c9c8cb;border-radius:8px;background:#fff;font:inherit;cursor:pointer;color:#3e3d40;transition:border-color .2s,background .2s}
+.tb-typechip:hover{border-color:#3e3d40;background:#fafafb}
+.tb-typechip img{width:100%;height:auto;max-height:56px;object-fit:contain}
+.tb-typechip span{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.tb-typechip b{font-weight:400;font-size:12px;white-space:nowrap}
+.tb-typechip small{font-size:10.5px;color:#8a898b;letter-spacing:.08em}
+.tb-typechip small::before{content:"← "}
+.scene.lvmode #u3 .tb-side .tb-pat .ic{height:min(70px,100%)!important}
+.scene.lvmode #u3 .tb-side .tb-pat b{font-size:12.5px!important}
+.tb-typechip:empty{display:none}
+@media (max-width:900px){
+  .scene.lvmode #u3 :where(.tb-build[data-page="1"]) .tb-side .tb-p1:has(.tb-pats){grid-template-columns:1fr}
+  .scene.lvmode #u3 .tb-side .tb-p1:has(.tb-pats) .tb-h,.scene.lvmode #u3 .tb-side .tb-p1:has(.tb-pats) .tb-pats{grid-column:1}
+  .tb-typechip{grid-row:auto;flex-direction:row;width:auto;justify-content:flex-start}
+  .tb-typechip img{width:64px}
+  .scene.lvmode #u3 .tb-side .tb-p1:has(.tb-pats) .tb-pats{grid-row:auto}
+}
+/* 回歸共生第 1 關（衍體）：和流壤一樣一進島就全螢幕 */
+#symbiosis .earth-view{position:relative;width:100%;height:max(420px,calc(100vh - 330px));max-height:780px;border-radius:24px;overflow:hidden;background:#eef3ff;border:1px solid #dee2ee}
+body.bt-full{overflow:hidden}
+body.bt-full #symbiosis{transform:none!important;filter:none!important}
+body.bt-full #symbiosis .earth-view{position:fixed!important;inset:0!important;z-index:49;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+body.bt-full #symbiosis .fe-step{top:calc(var(--hud,64px) + 14px)}
+body.bt-full #symbiosis .fe-act,body.bt-full #symbiosis .fe-log,body.bt-full #symbiosis .fe-next{bottom:112px}
+body.bt-full #symbiosis [data-chapnav]{visibility:hidden}
+body.bt-full #symbiosis .chap,body.bt-full #symbiosis .lv-frame,body.bt-full #symbiosis .chap *{animation:none!important;translate:none!important;transform:none!important;filter:none!important}
+body.bt-full #symbiosis .earth-view *{transform:revert!important;animation:revert!important;translate:revert!important}
+@media(max-width:760px){ body.bt-full #symbiosis .fe-log{top:calc(var(--hud,64px) + 90px);bottom:auto} body.bt-full #symbiosis .fe-act,body.bt-full #symbiosis .fe-next{bottom:96px} }
+.fe-pair{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.fe-pair .fe-one+.fe-one{background:#fff;color:#3e3d40}
+.fe-pair .fe-one+.fe-one:hover{background:#f1f1f3}
+body.bt-full #symbiosis .chap-stage{perspective:none!important}
+#symbiosis.lvmode .realm-hero{display:none}
+/* 章節列：四座島統一成地下留痕那種細線索引——不用方框，現在這關底下一條深色線 */
+.scene.realm .chapnav{gap:0!important;padding-top:14px!important;background:#fff!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.scene.realm .chapnav::before{content:"";position:absolute;top:-240px;bottom:0;left:-100vmax;right:-100vmax;background:#fff;z-index:-1;pointer-events:none;opacity:1!important}
+.scene.realm .chapnav a,.scene.realm .chapnav a:nth-child(n){min-height:0!important;height:auto!important;padding:8px 14px 11px 0!important;border:0!important;border-radius:0!important;border-bottom:1px solid #d6d6d4!important;box-shadow:none!important;background:transparent!important}
+.scene.realm .chapnav a::after{display:none!important}
+.scene.realm .chapnav a .mono{font-size:10px!important;letter-spacing:.04em!important;text-transform:none!important;color:#9b9a9c!important;-webkit-text-fill-color:#9b9a9c!important}
+.scene.realm .chapnav a b{font-family:"Noto Sans TC",sans-serif!important;font-size:13px!important;font-weight:400!important;letter-spacing:.16em;color:#7d7c7e!important;-webkit-text-fill-color:#7d7c7e!important}
+.scene.realm .chapnav a.on{border-bottom:2px solid #262628!important;background:transparent!important}
+.scene.realm .chapnav a.on b,.scene.realm .chapnav a.on .mono{color:#262628!important;-webkit-text-fill-color:#262628!important}
+.scene.realm .chapnav a.on b{font-weight:500!important}
+.scene.realm .chapnav a.lk b::after{content:none}
+.scene.realm .chapnav a.ok b::after{content:" ✓";font-size:11px;color:#9b9a9c;-webkit-text-fill-color:#9b9a9c}
+/* 對齊頂欄：內容左右邊界和 logo 左緣、右上工具列右緣同一條線 */
+#translation.lvmode>.wrap,#symbiosis.lvmode>.wrap,#beyond.lvmode>.wrap{max-width:none!important;padding-left:clamp(22px,3.6vw,64px)!important;padding-right:clamp(22px,3.6vw,64px)!important;margin-inline:0!important}
+/* 回歸共生 CH.04 衍體生成：和蓋墓同一個版型——上面模型全景，下面一排選項，下一步在模型右下 */
+.dv-build{--strip:clamp(132px,18vh,170px);display:flex;flex-direction:column;height:max(460px,calc(100vh - 266px));margin:0}
+.dv-stage{position:relative;flex:1;min-height:0;border-radius:18px 18px 0 0;overflow:hidden;background:linear-gradient(180deg,#e3ecff,#f8f3ff 55%,#fff)}
+.dv-3d{position:absolute;inset:0}
+.dv-3d canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.dv-3d canvas:active{cursor:grabbing}
+.dv-stage .dv-cap{z-index:3;pointer-events:none;max-width:min(520px,60%)}
+.dv-stage .dv-cap b{font-size:15px;line-height:1.5}
+.dv-stage .dv-pager{position:absolute;right:14px;bottom:14px;z-index:4;flex-direction:row;align-items:center;gap:12px;margin:0;padding:6px 6px 6px 16px;background:rgba(255,255,255,.92);border-radius:999px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+/* 生長銀紙 */
+.dv-paper{position:absolute;right:18px;top:18px;z-index:3;width:min(250px,40%);padding:16px 16px 12px;border-radius:6px;color:#3e3d40;
+  background:linear-gradient(135deg,#f7f8fb,#dfe3ea 35%,#fafbff 52%,#cfd4dd 70%,#f2f3f7);box-shadow:0 14px 30px -14px rgba(30,40,80,.45),inset 0 0 0 1px rgba(255,255,255,.7);
+  display:grid;gap:6px;transition:transform .5s,opacity .4s;transform-origin:top right;animation:dvIn .6s ease both}
+.dv-paper::before{content:"";position:absolute;inset:7px;border:1px dashed color-mix(in srgb,var(--c) 55%,#fff);border-radius:4px;pointer-events:none}
+.dv-paper small{font-size:9.5px;letter-spacing:.18em;color:#8a898b}
+.dv-paper b{font-weight:500;font-size:22px;letter-spacing:.3em;color:var(--c)}
+.dv-paper p{margin:0;font-size:13px;line-height:1.6;letter-spacing:.06em;min-height:2.6em}
+.dv-paper span{font-size:10px;letter-spacing:.1em;color:#8a898b}
+.dv-mark{display:grid;grid-template-columns:repeat(5,9px);gap:2px;padding:4px;width:max-content;background:#fff;border-radius:2px}
+.dv-mark i{width:9px;height:9px;background:#eceef3}.dv-mark i.on{background:#3e3d40}
+.dv-paper.mini{transform:scale(.55);opacity:.9}
+@keyframes dvIn{from{opacity:0;transform:translateY(-8px) rotate(-3deg)}}
+/* 下方一排 */
+.dv-strip{flex:none;height:var(--strip);border-top:1px solid #3f3e40;padding-top:12px;display:flex;overflow:hidden}
+.dv-p{flex:1;min-width:0;display:none;flex-direction:column}
+.dv-build[data-page="1"] .dv-p1,.dv-build[data-page="2"] .dv-p2,.dv-build[data-page="3"] .dv-p3{display:flex}
+.dv-p .tb-h{margin:0 0 8px;font-size:13px;white-space:nowrap}
+.dv-p1{display:none;flex-direction:row!important;flex-wrap:wrap;align-content:flex-start;column-gap:24px}
+.dv-build[data-page="1"] .dv-p1{display:flex}
+.dv-p1 .tb-h{flex:1 1 100%}
+.dv-emo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1 1 55%;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4;height:calc(var(--strip) - 46px)}
+.dv-emo button{display:grid;place-items:center;align-content:center;gap:8px;border:0;border-right:1px solid #e6e6e4;border-bottom:1px solid #e6e6e4;background:#fff;font:inherit;cursor:pointer;transition:background .2s}
+.dv-emo button i{width:clamp(22px,4vh,34px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.dv-emo button b{font-weight:400;font-size:14px;letter-spacing:.3em;color:#3e3d40}
+.dv-emo button:hover{background:#fafafb}
+.dv-emo button[aria-pressed="true"]{background:#f3f3f5;box-shadow:inset 0 -2px 0 #3e3d40}
+.dv-say{flex:1 1 30%;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:12px;letter-spacing:.14em;color:#8a898b}
+.dv-say input{font:inherit;font-size:15px;letter-spacing:.06em;color:#3e3d40;border:0;border-bottom:1px solid #3f3e40;padding:8px 2px;background:transparent;outline:none}
+.dv-say input:focus{border-bottom-width:2px}
+.dv-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;min-height:0;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4}
+.dv-tl li{display:flex}
+.dv-tl button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border:0;border-right:1px solid #e6e6e4;border-bottom:1px solid #e6e6e4;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#3e3d40}
+.dv-tl button:disabled{cursor:default;color:#c4c3c6}
+.dv-tl button b{font-weight:500;font-size:15px;letter-spacing:.2em}
+.dv-tl button span{font-size:11px;letter-spacing:.2em;color:#8a898b}
+.dv-tl button em{font-style:normal;font-size:11.5px;line-height:1.5;color:#8a898b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dv-tl button:disabled span,.dv-tl button:disabled em{color:#d4d3d6}
+.dv-tl li.ok button{background:#fafafb}
+.dv-tl li.on button{background:#f3f3f5;box-shadow:inset 0 -2px 0 #3e3d40}
+.dv-p3{flex-direction:row!important;flex-wrap:wrap;align-content:flex-start;column-gap:32px}
+.dv-p3 .tb-h{flex:1 1 100%}
+.dv-adj{flex:1 1 45%;display:grid;gap:8px;align-content:center}
+.dv-adj label{display:grid;grid-template-columns:3em 1fr 3.4em;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;color:#717071}
+.dv-adj input{accent-color:#3e3d40;width:100%}
+.dv-adj output{font-size:11px;color:#8a898b;text-align:right}
+.dv-q{flex:1 1 35%;display:grid;gap:12px;align-content:center}
+.dv-q b{font-weight:500;font-size:15px;letter-spacing:.1em;color:#3e3d40}
+.dv-q div{display:flex;gap:10px}
+.dv-q button{border:1px solid #3e3d40;border-radius:999px;background:#fff;color:#3e3d40;font:inherit;font-size:14px;letter-spacing:.2em;padding:10px 22px;cursor:pointer}
+.dv-q button[aria-pressed="true"]{background:#3e3d40;color:#fff}
+@media (max-width:900px){
+  .dv-build{height:auto}
+  .dv-stage{flex:none;height:min(56vh,460px)}
+  .dv-strip{height:auto;padding-bottom:12px}
+  .dv-emo{flex-basis:100%;height:86px}.dv-say{flex-basis:100%;margin-top:10px}
+  .dv-tl{grid-template-columns:repeat(5,minmax(64px,1fr))}.dv-tl button em{display:none}
+  .dv-adj,.dv-q{flex-basis:100%}.dv-q{margin-top:12px}
+  .dv-stage .dv-pager{left:10px;right:10px;bottom:10px;justify-content:flex-end}
+  .dv-paper{width:min(200px,46%);padding:12px}.dv-paper b{font-size:18px}
+}
+.scene.lvmode #s4 .ask{display:none!important}
+@media (max-width:900px){
+  .dv-stage .dv-pager .tb-pg-n{display:none}
+  .dv-stage .dv-pager{left:auto;padding:5px 5px 5px 12px}
+  .dv-stage .dv-cap{max-width:56%}
+  .dv-paper{width:38%;padding:10px;gap:4px}.dv-paper b{font-size:15px;letter-spacing:.2em}.dv-paper p{font-size:11px;min-height:0}.dv-paper span{display:none}
+  .dv-mark{grid-template-columns:repeat(5,6px)}.dv-mark i{width:6px;height:6px}
+}
+/* 回歸共生 CH.04（企劃 2026.12.21 版）：六步 */
+.dv-build[data-page="4"] .dv-p4,.dv-build[data-page="5"] .dv-p5,.dv-build[data-page="6"] .dv-p6{display:flex}
+.dv-build .dv-p1,.dv-build .dv-p3{flex-direction:column!important;flex-wrap:nowrap}
+.dv-build:not([data-page="1"]) .dv-p1,.dv-build:not([data-page="3"]) .dv-p3{display:none}
+.dv-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;min-height:0;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4}
+.dv-tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border:0;border-right:1px solid #e6e6e4;border-bottom:1px solid #e6e6e4;background:#fff;font:inherit;cursor:pointer;color:#3e3d40;transition:background .2s;text-align:center}
+.dv-tiles button:hover{background:#fafafb}
+.dv-tiles button[aria-pressed="true"]{background:#f3f3f5;box-shadow:inset 0 -2px 0 #3e3d40}
+.dv-tiles button b{font-weight:500;font-size:15px;letter-spacing:.2em}
+.dv-tiles button span{font-size:11px;letter-spacing:.12em;color:#8a898b}
+.dv-tiles button i{width:clamp(18px,3vh,26px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.dv-p4{flex-direction:column}
+.dv-p4 .dv-say{flex:none}
+.dv-sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dv-sugg button{border:1px solid #d6d6d4;border-radius:999px;background:#fff;padding:6px 14px;font:inherit;font-size:12.5px;letter-spacing:.08em;color:#545359;cursor:pointer}
+.dv-sugg button:hover{border-color:#3e3d40}
+.dv-plan{margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;min-height:0;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4}
+.dv-plan div{padding:10px 12px;border-right:1px solid #e6e6e4;border-bottom:1px solid #e6e6e4;min-width:0;overflow:hidden}
+.dv-plan dt{font-size:10.5px;letter-spacing:.2em;color:#8a898b;margin-bottom:6px}
+.dv-plan dd{margin:0;font-size:13.5px;line-height:1.55;letter-spacing:.04em;color:#3e3d40}
+.dv-build[data-page="6"] .dv-3d canvas{cursor:pointer}
+@media (max-width:900px){
+  .dv-tiles{grid-template-columns:repeat(5,minmax(60px,1fr));height:92px;flex:none}.dv-tiles button span{display:none}
+  .dv-plan{grid-template-columns:1fr 1fr}
+}
+.dv-build .dv-p>.tb-h{flex:none!important}
+/* 回歸共生 CH.01：探索點 */
+.bd-spots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 12px 30px -12px rgba(20,30,80,.45)}
+.bd-spots button{border:0;border-radius:999px;padding:12px 18px;background:#eef1f8;color:#3e3d40;font:inherit;font-size:14px;letter-spacing:.14em;cursor:pointer;transition:background .2s}
+.bd-spots button:hover{background:#e2e6f2}
+.bd-spots button.ok::after{content:" ✓";font-size:11px;color:#8a898b}
+.bd-spots button.on{background:#3e3d40;color:#fff}.bd-spots button.on::after{color:#cfcfd4}
+.bd-reveal{margin-top:6px}
+.fe-log.bd-info{gap:6px;max-width:min(420px,calc(100% - 44px));font-family:inherit;font-size:13px;line-height:1.7;letter-spacing:.06em;white-space:normal}
+.fe-log.bd-info b{font-weight:500;font-size:14.5px;letter-spacing:.12em;color:#fff}
+@media (max-width:760px){ .bd-spots{border-radius:18px;gap:6px;padding:6px} .bd-spots button{padding:10px 12px;font-size:12.5px;letter-spacing:.06em} }
+/* 回歸共生 CH.02 自然葬 */
+.dv-build .dv-p2,.dv-build .dv-p4{flex-direction:column}
+.dv-build:not([data-page="2"]) .dv-p2,.dv-build:not([data-page="4"]) .dv-p4{display:none}
+.nt-stage{transition:background 1.2s}
+.nt-kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nt-do,.nt-note,.nt-q{margin:4px 0 0;font-size:14px;line-height:1.8;letter-spacing:.08em;color:#545359;max-width:60em}
+.nt-q{font-size:16px;font-weight:500;color:#3e3d40}
+.nt-time{display:grid;grid-template-columns:1fr 9em;align-items:center;gap:18px;margin-top:6px}
+.nt-time input{width:100%;accent-color:#3e3d40;height:28px}
+.nt-time output{font-size:14px;letter-spacing:.12em;color:#3e3d40;text-align:right}
+.scene.lvmode #s2 .ask,.scene.lvmode #s3 .ask{display:none!important}
+/* 回歸共生 CH.03 都市條件 */
+.ct-sl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;flex:1;min-height:0;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4}
+.ct-sl label{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;align-items:center;column-gap:8px;padding:10px 12px;border-right:1px solid #e6e6e4;border-bottom:1px solid #e6e6e4}
+.ct-sl label span{grid-column:1/-1;font-size:13px;letter-spacing:.14em;color:#3e3d40}
+.ct-sl label i{font-style:normal;font-size:10.5px;color:#9b9a9c;letter-spacing:.1em}
+.ct-sl input{width:100%;accent-color:#3e3d40}
+.ct-dir{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ct-cmp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;min-height:0;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4}
+.ct-cmp li{display:grid;align-content:center;justify-items:center;gap:2px;padding:6px 8px;border-right:1px solid #e6e6e4;border-bottom:1px solid #e6e6e4;text-align:center;color:#c4c3c6;transition:background .3s,color .3s}
+.ct-cmp li span{font-size:10.5px;letter-spacing:.2em}
+.ct-cmp li b{font-weight:400;font-size:13px;letter-spacing:.08em}
+.ct-cmp li em{font-style:normal;font-size:11px}
+.ct-cmp li.ok{color:#8a898b}
+.ct-cmp li.on{background:#f3f3f5;box-shadow:inset 0 -2px 0 #3e3d40;color:#3e3d40}
+.ct-cmp li.on b{font-weight:500}
+@media (max-width:900px){ .ct-sl{grid-template-columns:1fr;border:0} .ct-sl label{padding:6px 0;border:0} .ct-cmp{grid-template-columns:repeat(5,minmax(60px,1fr))} .ct-cmp li b{font-size:11px} }
+/* CH.02 流程步驟（取代時間軸） */
+.dv-build .dv-p3:has(.nt-q){flex-direction:column}
+.nt-kinds button span{font-size:11px;letter-spacing:.06em}
+.nt-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;min-height:0;border-top:1px solid #e6e6e4;border-left:1px solid #e6e6e4}
+.nt-steps li{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-right:1px solid #e6e6e4;border-bottom:1px solid #e6e6e4;color:#c4c3c6;transition:background .3s,color .3s}
+.nt-steps li span{font-size:10.5px;letter-spacing:.2em}
+.nt-steps li b{font-weight:500;font-size:15px;letter-spacing:.14em}
+.nt-steps li em{font-style:normal;font-size:12px;line-height:1.55;letter-spacing:.04em}
+.nt-steps li.ok{color:#8a898b;background:#fafafb}
+.nt-steps li.on{color:#3e3d40;background:#f3f3f5;box-shadow:inset 0 -2px 0 #3e3d40}
+@media (max-width:900px){ .nt-steps{grid-template-columns:1fr 1fr} .nt-steps li em{display:none} }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一百年後・自然葬｜GOOD拜 未知國度</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#333545;background:#fff;--blue:#334fb5;--line:#dce1ec;--fog:#f5f8ff}
+body{margin:0;display:grid;grid-template-rows:auto minmax(260px,1fr) auto;min-height:440px;height:100vh;height:100dvh}
+button,a{cursor:pointer;color:inherit;font:inherit;background:transparent;text-decoration:none;letter-spacing:.07em;border:none;padding:0;white-space:nowrap}
+button:hover,a:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+[hidden]{display:none!important}
+header,nav,footer,section,#transport,#actions{display:flex;align-items:center;justify-content:center}
+header{padding:0 clamp(14px,3vw,56px);display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--line);background:white}
+header img{width:88px;display:block}header a:last-child{justify-self:end;font-size:13px}
+nav button{font-weight:500;height:68px;padding:0 clamp(14px,3vw,50px);color:#757785;border-bottom:3px solid transparent;padding-top:3px}
+nav button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+main{position:relative;background:var(--fog);overflow:hidden}
+.view{position:absolute;inset:0}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+aside{position:absolute;top:18px;left:3vw;pointer-events:none;font-size:12px;letter-spacing:.11em;line-height:1.7;color:#4d5675;padding:10px 15px;border-radius:14px;background:#ffffffdc;box-shadow:0 6px 24px #1f38850a}
+aside small{display:block;font:10px monospace;color:#6c74a0;letter-spacing:.15em;margin-bottom:4px}
+#hint{position:absolute;right:3vw;top:24px;background:#ffffffd9;color:#515979;font-size:12px;letter-spacing:.05em;padding:7px 12px;border-radius:18px;pointer-events:none}
+footer{flex-direction:column;padding:0 4vw max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+section{width:min(100%,1040px);gap:24px;min-height:70px}
+#caption{flex:1;text-align:left;letter-spacing:.06em;margin:0;font-size:15px}
+#transport{gap:15px}
+#transport button{padding:8px 19px;font-size:14px;border:1px solid var(--blue);border-radius:22px;color:var(--blue)}
+#transport input{margin:0;accent-color:var(--blue);cursor:pointer;width:clamp(110px,22vw,320px)}
+#transport output{font:13px ui-monospace,monospace;color:#626684;white-space:nowrap}
+#choices{width:min(100%,1040px);display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+#choices button{display:flex;align-items:center;justify-content:center;gap:16px;height:clamp(56px,9vh,90px);font-size:17px}
+#choices button+button{border-left:1px solid var(--line)}
+#choices small,#actions small{font:12px ui-monospace,monospace;opacity:.67}
+#choices button[aria-pressed=true]{color:white;background:var(--blue)}
+#choices button:hover:not([aria-pressed=true]),#transport button:hover{background:var(--fog)}
+#actions{gap:8px;justify-content:space-between}
+#actions button{padding:9px 13px;font-size:14px;border-radius:24px;display:flex;align-items:center;gap:9px}
+#actions button[aria-pressed=true],#actions button:hover{background:#eef2ff;color:var(--blue)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--blue);font-size:14px;letter-spacing:.2em;background:var(--fog);margin:0}
+@media(max-width:790px){
+  header img{width:62px}header a:last-child{font-size:12px}nav button{height:55px;padding:3px 11px 0;font-size:15px}
+  section{gap:10px;min-height:0;padding:13px 0;flex-direction:column}
+  #caption{font-size:13px;text-align:center}#transport{width:100%}#transport input{flex:1}
+  #actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  #actions button{padding:9px 3px;justify-content:center;gap:5px;font-size:13px}
+  #choices button{gap:6px;font-size:15px}#choices small{font-size:10px}
+  #hint{display:none}aside{font-size:11px;top:12px;padding:7px 10px}aside small{display:none}
+}
+@media(max-width:390px){header img{width:50px}nav button{font-size:14px;padding-inline:9px}#choices small{display:none}#actions small{display:none}}
+@media(max-height:500px){nav button{height:42px}#choices button{height:42px}section{min-height:0;padding:6px 0}footer{padding-bottom:4px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./" aria-label="GOOD拜 未知國度 首頁"><img src="assets/logo.webp" alt="GOOD拜"></a>
+  <nav aria-label="選擇章節"><button aria-pressed="true">一百年後</button><button aria-pressed="false">自然葬</button></nav>
+  <a id="exhibit" href="./#underground">進入展覽 ↗</a>
+</header>
+<main>
+  <div hidden id="sample"></div>
+  <div class="view" id="future"></div>
+  <div class="view" id="nature" hidden></div>
+  <aside><small>01　地下留痕</small><span>示範・臺南墓型／蓮花</span></aside>
+  <div id="hint">拖曳旋轉　滾輪縮放　雙擊復位</div>
+  <p id="loading" role="status">正在載入模型…</p>
+</main>
+<footer>
+  <section id="film">
+    <p id="caption" aria-live="polite"></p>
+    <div id="transport"><button id="pause">暫停</button><input type="range" min="0" max="12" step=".01" value="0" aria-label="動畫時間（秒）"><output>00 / 12 s</output></div>
+  </section>
+  <section id="actions" aria-label="選擇儀式步驟" hidden></section>
+  <div id="choices" role="group" aria-label="切換情境"></div>
+</footer>
+<script type="module" src="preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* 地下留痕 CH.01 樣本 UT-01：流壤——模型是主角，佔滿內容寬度；介面只留「這一步要做的一件事」 */
+#underground #u0 .fe-wrap{margin-top:8px}
+#underground .earth-view{position:relative;width:100%;height:clamp(460px,78vh,780px);border-radius:24px;overflow:hidden;background:#f6f8ff;border:1px solid #dee2ee;box-shadow:0 18px 50px -20px rgba(39,57,121,.25)}
+/* 模型的 iframe 一直是不透明的（網站被別的網頁嵌著時，瀏覽器會把透明的 iframe 當成看不見而暫停它），改成把靜態圖蓋在上面、準備好再淡掉 */
+.earth-view iframe{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;border:none}
+.earth-view .fe-poster{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;transition:opacity .8s;pointer-events:none}
+.earth-view.live .fe-poster{opacity:0}
+.fe-ui{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* 左上：這一步 */
+.fe-step{position:absolute;left:22px;top:20px;margin:0;display:grid;gap:4px;padding:12px 18px 13px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 10px 30px -16px rgba(20,30,80,.4)}
+.fe-step span{font-family:var(--f-unify);font-size:10px;letter-spacing:.24em;color:#8a898b}
+.fe-step b{font-weight:500;font-size:17px;letter-spacing:.1em;color:#3e3d40}
+/* 左下：出土紀錄，和其他島的黑框同一個語彙 */
+.fe-log{position:absolute;left:22px;bottom:22px;margin:0;max-width:min(380px,calc(100% - 44px));display:none;gap:5px;padding:14px 16px;border-radius:14px;
+  background:rgba(38,38,40,.86);color:#e9e8ea;font:12px/1.55 var(--f-mono,ui-monospace,monospace);letter-spacing:.04em;white-space:normal}
+.fe-log.on{display:grid}
+.fe-log span{animation:feLine .5s ease both}
+@keyframes feLine{from{opacity:0;translate:0 4px}}
+/* 下方中央：這一步要做的事 */
+.fe-act{position:absolute;left:50%;bottom:26px;translate:-50% 0;pointer-events:auto;display:grid;justify-items:center;gap:8px}
+.fe-hold{position:relative;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 26px 14px 18px;background:#fff;color:#3e3d40;
+  font:inherit;font-size:15px;letter-spacing:.16em;cursor:pointer;box-shadow:0 12px 30px -12px rgba(20,30,80,.5);touch-action:none;user-select:none;-webkit-user-select:none;
+  animation:feBob 2.4s ease-in-out infinite}
+.fe-hold i{width:26px;height:26px;border-radius:50%;background:conic-gradient(#e85aa8 calc(var(--p,0)*360deg),#ececee 0);position:relative}
+.fe-hold i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.fe-hold.on{animation:none;scale:1.04}.fe-hold.done{animation:none;background:#545359;color:#fff}.fe-hold.done i{background:#e85aa8}.fe-hold.done i::after{background:#e85aa8}
+@keyframes feBob{50%{translate:0 -4px}}
+.fe-rain{display:flex;align-items:center;gap:14px;white-space:nowrap;padding:14px 20px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 12px 30px -12px rgba(20,30,80,.5);
+  font-size:13px;letter-spacing:.14em;color:#656468}
+.fe-rain .fe-wet{color:#2559d6;font-weight:500}
+.fe-rain input{-webkit-appearance:none;appearance:none;width:min(360px,52vw);height:8px;border-radius:8px;cursor:pointer;
+  background:linear-gradient(90deg,#2559d6 calc(var(--v,0)*100%),#dfe3ee 0)}
+.fe-rain input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #2559d6;box-shadow:0 4px 12px rgba(37,89,214,.4)}
+.fe-rain input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #2559d6}
+.fe-rain input:disabled{cursor:default;opacity:.7}
+.fe-rain-tip{margin:0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.85);font-size:12px;letter-spacing:.14em;color:#3e3d40;animation:feBob 2.4s ease-in-out infinite;transition:opacity .4s}
+/* 結束 */
+.fe-next{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;width:min(440px,calc(100% - 40px));padding:22px 24px 20px;border-radius:20px;
+  background:rgba(255,255,255,.95);box-shadow:0 20px 50px -18px rgba(20,30,80,.45);text-align:center}
+.fe-next[hidden]{display:none}
+.fe-next p{margin:0 0 14px;font-size:14px;line-height:1.8;letter-spacing:.06em;color:#656468}
+.fe-next p b{display:block;font-weight:500;font-size:16px;color:#3e3d40}
+.fe-next div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fe-next div button{border:0;border-radius:999px;padding:10px 16px;background:#545359;color:#fff;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+.fe-next div button:hover{background:#25242a}
+.fe-next .fe-ask{margin-top:12px;border:0;background:none;color:#2559d6;font:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer}
+.fe-next .fe-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;color:#9b9a9c;cursor:pointer}
+.fe-next.dock{top:auto;bottom:18px;translate:-50% 0;padding:10px 12px;width:auto}
+.fe-next.dock p,.fe-next.dock .fe-ask{display:none}
+@media (prefers-reduced-motion:reduce){ .fe-hold,.fe-rain-tip{animation:none} }
+@media(max-width:760px){ #underground .earth-view{height:clamp(440px,74vh,640px)} .fe-step{left:12px;top:12px;padding:9px 13px} .fe-step b{font-size:14px}
+  .fe-log{left:12px;right:12px;bottom:auto;top:84px;max-width:none;font-size:11px} .fe-rain{gap:8px;padding:12px 14px} .fe-rain input{width:46vw} }
+/* 3：自己走 */
+.fe-walk{display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 12px 30px -12px rgba(20,30,80,.5)}
+.fe-mv{border:0;border-radius:999px;padding:13px 20px;background:#eef1f8;color:#3e3d40;font:inherit;font-size:14px;letter-spacing:.12em;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.fe-mv.go{background:#2559d6;color:#fff;padding:13px 26px}
+.fe-mv.on{scale:.96;filter:brightness(1.1)}
+.fe-left{min-width:120px;text-align:center;font-size:12px;letter-spacing:.12em;color:#656468;white-space:nowrap}
+.fe-ways{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.fe-ways:empty{display:none}
+.fe-ways span{padding:6px 12px;border-radius:999px;background:rgba(38,38,40,.8);color:#fff;font-size:12px;letter-spacing:.12em}
+.fe-ways button{border:0;border-radius:999px;padding:9px 15px;background:rgba(255,255,255,.95);color:#3e3d40;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 20px -10px rgba(20,30,80,.5)}
+.fe-ways button.on{outline:2px solid #2559d6}
+.fe-ways button i{font-style:normal;margin-right:6px;padding:2px 7px;border-radius:999px;background:#e85aa8;color:#fff;font-size:11px}
+@media(max-width:760px){ .fe-mv{padding:12px 14px} .fe-left{min-width:0} }
+/* 2026.12.20 簡化：每一步只有一顆大按鈕 */
+.fe-one{border:0;border-radius:999px;padding:16px 34px;background:#3e3d40;color:#fff;font:inherit;font-size:17px;letter-spacing:.18em;cursor:pointer;
+  box-shadow:0 14px 34px -12px rgba(20,30,80,.6);animation:feBob 2.4s ease-in-out infinite;transition:opacity .3s,scale .2s}
+.fe-one:hover{background:#1f1e22}
+.fe-one.done{opacity:0;scale:.96;animation:none}
+.fe-next{top:auto;bottom:22px;translate:-50% 0;padding:16px 20px 14px}
+.fe-next p{margin-bottom:10px}
+/* 一關接一關：模型連同標題要整個放得進一個畫面，不被下方關卡列蓋住 */
+#underground .earth-view{height:max(420px,calc(100vh - 330px));max-height:780px}
+@media(max-width:760px){ #underground .earth-view{height:max(420px,calc(100vh - 300px))} }
